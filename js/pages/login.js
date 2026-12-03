@@ -21,7 +21,7 @@ form?.addEventListener('submit', async (e) => {
     setLoading(true, 'Signing in...');
     await loginStudent({ email, password });
     showToast('Signed in successfully!', 'success');
-    window.location.href = '/pages/dashboard.html';
+    window.location.href = 'dashboard.html';
   } catch (err) {
     feedback.innerHTML = `<div class="alert alert-danger">${escapeHtml(err.message)}</div>`;
   } finally {

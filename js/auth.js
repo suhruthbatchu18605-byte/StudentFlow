@@ -27,6 +27,8 @@ function mapAuthError(error) {
   return msg;
 }
 
+const pageUrl = (page) => new URL(`../pages/${page}`, import.meta.url).href;
+
 export async function registerStudent({ fullName, email, password }) {
   const cleanName = String(fullName || '').trim();
   if (!cleanName) throw new Error('Full name is required.');
@@ -38,7 +40,7 @@ export async function registerStudent({ fullName, email, password }) {
   if (passErr) throw new Error(passErr);
 
   const supabase = getSupabase();
-  const redirectUrl = `${window.location.origin}/pages/login.html`;
+  const redirectUrl = pageUrl('login.html');
 
   const { data, error } = await supabase.auth.signUp({
     email: email.trim(),
@@ -80,7 +82,7 @@ export async function logoutStudent() {
     const supabase = getSupabase();
     await supabase.auth.signOut();
   }
-  window.location.href = '/pages/login.html';
+  window.location.href = pageUrl('login.html');
 }
 
 export async function resendVerificationEmail(email) {
@@ -106,13 +108,13 @@ export async function getAuthenticatedUser() {
 
 export async function requireAuth() {
   if (!isSupabaseConfigured()) {
-    window.location.href = '/pages/login.html?setup=required';
+    window.location.href = `${pageUrl('login.html')}?setup=required`;
     return null;
   }
 
   const user = await getAuthenticatedUser();
   if (!user) {
-    window.location.href = '/pages/login.html';
+    window.location.href = pageUrl('login.html');
     return null;
   }
   return user;
@@ -122,7 +124,7 @@ export async function redirectIfAuthenticated() {
   if (!isSupabaseConfigured()) return null;
   const user = await getAuthenticatedUser();
   if (user) {
-    window.location.href = '/pages/dashboard.html';
+    window.location.href = pageUrl('dashboard.html');
     return user;
   }
   return null;
@@ -144,7 +146,7 @@ export async function sendPasswordReset(email) {
 
   const supabase = getSupabase();
   const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-    redirectTo: `${window.location.origin}/pages/settings.html`,
+    redirectTo: pageUrl('settings.html'),
   });
   if (error) throw new Error(error.message);
 }

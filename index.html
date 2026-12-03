@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StudentFlow — Student Task & Assignment Manager</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
-  <link rel="stylesheet" href="/css/variables.css" />
-  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/components.css" />
 </head>
 <body style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
   <div style="text-align:center;">
@@ -14,9 +14,9 @@
     <p style="color:var(--text-secondary);font-weight:500;">Loading StudentFlow...</p>
   </div>
   <script type="module">
-    import { getAuthenticatedUser } from '/js/auth.js';
+    import { getAuthenticatedUser } from './js/auth.js';
     const user = await getAuthenticatedUser();
-    window.location.replace(user ? '/pages/dashboard.html' : '/pages/login.html');
+    window.location.replace(user ? 'pages/dashboard.html' : 'pages/login.html');
   </script>
 </body>
 </html>

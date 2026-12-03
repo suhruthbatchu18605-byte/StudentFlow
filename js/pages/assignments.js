@@ -86,7 +86,7 @@ function populateSubjectDropdowns(selectedFormValue = null) {
     hintEl.style.color = '';
     hintEl.innerHTML =
       subjects.length === 0
-        ? 'No subjects found. <a href="/pages/subjects.html">Add a subject</a> to organize assignments by course, or leave as "No Subject".'
+        ? 'No subjects found. <a href="subjects.html">Add a subject</a> to organize assignments by course, or leave as "No Subject".'
         : '';
   }
 }

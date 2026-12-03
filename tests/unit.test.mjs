@@ -125,13 +125,20 @@ test('All required pages, SQL scripts, and security invariants exist', () => {
   assert.doesNotMatch(configJs, /SERVICE_ROLE_KEY/);
 });
 
-test('All HTML asset/link paths and JS relative imports resolve to existing files', () => {
+test('All HTML asset/link paths and JS relative imports resolve to existing files and avoid root-relative paths', () => {
   const htmlFiles = ['index.html', ...fs.readdirSync(path.join(ROOT, 'pages')).map((f) => `pages/${f}`)];
+  const rootRelativePattern = /["'`]\/(?:css|js|assets|pages)\//;
+
   for (const rel of htmlFiles) {
-    const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-    for (const match of content.matchAll(/(?:href|src)="(\/[^"#?]+)"/g)) {
-      const target = path.join(ROOT, match[1].slice(1));
-      assert.ok(fs.existsSync(target), `Broken path ${match[1]} in ${rel}`);
+    const filePath = path.join(ROOT, rel);
+    const content = fs.readFileSync(filePath, 'utf8');
+    assert.doesNotMatch(content, rootRelativePattern, `Root-relative path found in ${rel}`);
+
+    for (const match of content.matchAll(/(?:href|src)="([^"#?]+)"/g)) {
+      const targetVal = match[1];
+      if (/^https?:\/\//i.test(targetVal)) continue;
+      const target = path.resolve(path.dirname(filePath), targetVal);
+      assert.ok(fs.existsSync(target), `Broken relative path ${targetVal} in ${rel}`);
     }
   }
 
@@ -141,6 +148,7 @@ test('All HTML asset/link paths and JS relative imports resolve to existing file
       if (entry.isDirectory()) walkJs(full);
       else if (entry.name.endsWith('.js')) {
         const content = fs.readFileSync(full, 'utf8');
+        assert.doesNotMatch(content, rootRelativePattern, `Root-relative path found in ${full}`);
         for (const match of content.matchAll(/from\s+['"](\.[^'"]+)['"]/g)) {
           const target = path.resolve(path.dirname(full), match[1]);
           assert.ok(fs.existsSync(target), `Broken import ${match[1]} in ${full}`);

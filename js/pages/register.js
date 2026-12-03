@@ -29,7 +29,7 @@ form?.addEventListener('submit', async (e) => {
 
     if (data?.session) {
       showToast('Account created! Redirecting to dashboard...', 'success');
-      window.location.href = '/pages/dashboard.html';
+      window.location.href = 'dashboard.html';
       return;
     }
 

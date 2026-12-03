@@ -37,8 +37,8 @@ async function initDashboard() {
       user,
       profile,
       actionHtml: `
-        <a href="/pages/assignments.html" class="btn btn-primary btn-sm">+ New Assignment</a>
-        <a href="/pages/tasks.html" class="btn btn-secondary btn-sm">+ New Task</a>
+        <a href="assignments.html" class="btn btn-primary btn-sm">+ New Assignment</a>
+        <a href="tasks.html" class="btn btn-secondary btn-sm">+ New Task</a>
       `,
     });
 
