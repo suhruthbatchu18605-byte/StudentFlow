@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — StudentFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Preferences</h2>
+              <p class="card-subtitle">Saved directly to your Supabase profile</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="preferences-form">
+              <div class="form-group" style="display:flex;align-items:center;gap:10px;">
+                <input type="checkbox" id="email_notifications" style="width:18px;height:18px;accent-color:var(--blue-600);" />
+                <label for="email_notifications" style="font-weight:600;cursor:pointer;">Enable deadline reminder preference</label>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="deadline_reminder_days">Reminder Lead Time (days before deadline)</label>
+                <input type="number" id="deadline_reminder_days" class="form-control" min="1" max="14" value="2" />
+              </div>
+              <button type="submit" class="btn btn-primary">Save Preferences</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Security &amp; Password</h2>
+              <p class="card-subtitle">Update your Supabase Auth password</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="password-form">
+              <div class="form-group">
+                <label class="form-label" for="new_password">New Password</label>
+                <input type="password" id="new_password" class="form-control" placeholder="Minimum 8 characters" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="confirm_new_password">Confirm New Password</label>
+                <input type="password" id="confirm_new_password" class="form-control" placeholder="Re-enter new password" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Update Password</button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top:22px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Session Information</h2>
+            <p class="card-subtitle">Current authenticated Supabase session</p>
+          </div>
+        </div>
+        <div class="card-body" id="session-info"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/pages/settings.js"></script>
+</body>
+</html>

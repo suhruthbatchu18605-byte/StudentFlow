@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subjects — StudentFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="grid-3" id="subjects-grid"></div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Subject Modal -->
+  <div class="modal-backdrop" id="subject-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="subject-modal-title">Add Subject</h3>
+        <button type="button" class="btn btn-ghost btn-icon" id="close-subject-modal">&times;</button>
+      </div>
+      <form id="subject-form">
+        <div class="modal-body">
+          <input type="hidden" id="subject-id" />
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="subject-name">Subject Name *</label>
+              <input type="text" id="subject-name" class="form-control" placeholder="e.g., Data Structures" required maxlength="100" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subject-code">Course Code</label>
+              <input type="text" id="subject-code" class="form-control" placeholder="e.g., CS201" maxlength="24" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="subject-instructor">Instructor</label>
+              <input type="text" id="subject-instructor" class="form-control" placeholder="Prof. Smith" maxlength="100" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subject-credits">Credits</label>
+              <input type="number" id="subject-credits" class="form-control" min="0" max="12" value="3" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="subject-color">Accent Color</label>
+            <input type="color" id="subject-color" class="form-control" value="#2563eb" style="height:42px;padding:4px;" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="subject-description">Description</label>
+            <textarea id="subject-description" class="form-control" placeholder="Syllabus notes or course goals..." maxlength="500"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-subject-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subject Assignments Modal -->
+  <div class="modal-backdrop" id="subject-assignments-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="subject-assignments-title">Subject Assignments</h3>
+        <button type="button" class="btn btn-ghost btn-icon" id="close-sa-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="subject-assignments-body"></div>
+      <div class="modal-footer">
+        <a href="/pages/assignments.html" class="btn btn-primary btn-sm">Go to Assignments</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-sa-footer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/pages/subjects.js"></script>
+</body>
+</html>

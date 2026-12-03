@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar — StudentFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="card" style="margin-bottom:22px;">
+        <div class="card-body">
+          <div class="calendar-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="prev-month-btn">&larr; Prev</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="today-btn">Today</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="next-month-btn">Next &rarr;</button>
+            </div>
+            <h2 id="calendar-month-label" style="font-size:1.2rem;font-weight:700;"></h2>
+            <div style="display:flex;gap:10px;font-size:0.78rem;align-items:center;flex-wrap:wrap;">
+              <span class="calendar-chip assignment">Assignment</span>
+              <span class="calendar-chip overdue">Overdue</span>
+              <span class="calendar-chip completed">Completed</span>
+              <span class="calendar-chip task">Daily Task</span>
+            </div>
+          </div>
+
+          <div class="calendar-grid" id="calendar-grid"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="selected-day-title">Selected Day Details</h3>
+          </div>
+          <div class="card-body" id="selected-day-body">
+            <p style="color:var(--text-muted);">Click any day on the calendar to inspect its assignments and tasks.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title" style="color:var(--danger-text);">Overdue Assignments</h3>
+          </div>
+          <div class="card-body" id="overdue-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/pages/calendar.js"></script>
+</body>
+</html>

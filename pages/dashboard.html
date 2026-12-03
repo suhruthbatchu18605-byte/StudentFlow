@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — StudentFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="grid-stats" id="dashboard-stats"></div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Assignment Status Breakdown</h2>
+              <p class="card-subtitle">Completion progress across all assignments</p>
+            </div>
+            <span class="badge badge-in-progress" id="completion-badge">0% Complete</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="assignment-status-chart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">7-Day Productivity</h2>
+              <p class="card-subtitle">Completed assignments and daily tasks this week</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="weekly-productivity-chart"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Upcoming Deadlines</h2>
+              <p class="card-subtitle">Next assignments due soon</p>
+            </div>
+            <a href="/pages/assignments.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+          <div class="card-body" id="upcoming-deadlines-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Today's &amp; Pending Tasks</h2>
+              <p class="card-subtitle">Quick overview of your daily checklist</p>
+            </div>
+            <a href="/pages/tasks.html" class="btn btn-secondary btn-sm">Manage Tasks</a>
+          </div>
+          <div class="card-body" id="dashboard-tasks-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="/js/pages/dashboard.js"></script>
+</body>
+</html>

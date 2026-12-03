@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — StudentFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="profile-banner">
+        <div class="profile-avatar-lg" id="profile-avatar">S</div>
+        <div>
+          <h2 id="profile-banner-name" style="font-size:1.4rem;font-weight:700;">Student</h2>
+          <p id="profile-banner-email" style="color:var(--blue-100);font-size:0.92rem;"></p>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Student Profile Details</h3>
+            <p class="card-subtitle">Stored securely in Supabase PostgreSQL</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="full_name">Full Name</label>
+                <input type="text" id="full_name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="student_id">Student ID</label>
+                <input type="text" id="student_id" class="form-control" placeholder="e.g., STU-2026-042" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="university">University / Institution</label>
+                <input type="text" id="university" class="form-control" placeholder="e.g., State University" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="major">Major / Program</label>
+                <input type="text" id="major" class="form-control" placeholder="e.g., Computer Science" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="semester">Current Semester / Year</label>
+              <input type="text" id="semester" class="form-control" placeholder="e.g., Fall 2026" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bio">Academic Goals / Bio</label>
+              <textarea id="bio" class="form-control" placeholder="Share your study focus for this semester..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/pages/profile.js"></script>
+</body>
+</html>

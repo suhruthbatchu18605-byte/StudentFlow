@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — StudentFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-hero">
+      <div class="auth-hero-brand">
+        <img src="/assets/logo.svg" alt="StudentFlow" width="38" height="38" />
+        <span>StudentFlow</span>
+      </div>
+      <div class="auth-hero-content">
+        <h1>Your academic workflow, simplified.</h1>
+        <p>Create your free student account to manage coursework, daily study tasks, and deadline analytics.</p>
+        <ul class="auth-feature-list">
+          <li>&#10003; Automatic student profile setup</li>
+          <li>&#10003; Private, isolated workspace per student</li>
+          <li>&#10003; Email verification &amp; secure sessions</li>
+        </ul>
+      </div>
+      <div style="font-size:0.85rem;color:var(--blue-200);">
+        StudentFlow &mdash; Built with Supabase PostgreSQL &amp; Auth
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Create student account</h2>
+          <p>Start organizing your semester in seconds</p>
+        </div>
+
+        <div id="setup-banner"></div>
+        <div id="auth-feedback"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="full_name">Full Name</label>
+            <input type="text" id="full_name" class="form-control" placeholder="Alex Johnson" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="alex@university.edu" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Minimum 8 characters" required autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" class="form-control" placeholder="Re-enter password" required autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;" id="register-btn">
+            Create Account
+          </button>
+        </form>
+
+        <p style="margin-top:18px;text-align:center;font-size:0.88rem;color:var(--text-secondary);">
+          Already have an account? <a href="/pages/login.html">Sign in</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/js/pages/register.js"></script>
+</body>
+</html>

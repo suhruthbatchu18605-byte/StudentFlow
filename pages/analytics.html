@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — StudentFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="grid-stats" id="analytics-kpis"></div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Weekly Productivity</h2>
+              <p class="card-subtitle">Completed items over the last 7 days</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-container"><canvas id="analytics-weekly-chart"></canvas></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Monthly Productivity (4 Weeks)</h2>
+              <p class="card-subtitle">Completed assignments and tasks by week</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-container"><canvas id="analytics-monthly-chart"></canvas></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Subject-wise Progress</h2>
+              <p class="card-subtitle">Completion rate per enrolled subject</p>
+            </div>
+          </div>
+          <div class="card-body" id="subject-progress-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Priority Distribution</h2>
+              <p class="card-subtitle">Workload breakdown across priority levels</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-container"><canvas id="priority-chart"></canvas></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="/js/pages/analytics.js"></script>
+</body>
+</html>
